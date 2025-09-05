@@ -42,8 +42,8 @@
     <script src="{{ 'theme-editor.js' | asset_url }}" defer="defer"></script>
   {%- endif -%}
   {%- assign first_3d_model = product.media | where: 'media_type', 'model' | first -%}
-  {%- if first_3d_model -%}<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-  <script type="text/javascript">
+  {%- if first_3d_model -%}<script type="load" d-src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script type="load">
     $(document).ready(function(){
       $(".getyours").click(function(){
         $('html,body').animate({
@@ -142,7 +142,7 @@
                 }
                 </style>
             {%- when 'review' -%}
-              <script type="text/javascript">
+              <script type="load">
                   $(document).ready(function(){
                     $(".getyours").click(function(){
                       $('html,body').animate({

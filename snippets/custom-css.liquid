@@ -1,0 +1,23 @@
+<style>
+html:not(.scld) .transition-cover {
+    display: none !important;
+    transition: none !important;
+}
+@media (prefers-reduced-motion: no-preference){
+html:not(.mainopt):not(.xh) .scroll-trigger:not(.scroll-trigger--offscreen).animate--slide-in {
+    animation: none !important;
+    opacity: 1 !important;
+}
+html:not(.scld) .scroll-trigger.animate--fade-in, 
+html:not(.scld) .scroll-trigger.animate--slide-in {
+    opacity: 1 !important;
+}
+html:not(.scld) .scroll-trigger.animate--slide-in {
+    transform: none !important;
+}
+}
+html:not(.xh) .product__media-list .product__media-item:nth-child(n+2) img,
+html:not(.mainopt):not(.xh) .thumbnail-list .thumbnail-list__item:nth-child(n+6) img {
+    opacity: 0;
+}
+</style>

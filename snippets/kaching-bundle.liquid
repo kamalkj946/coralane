@@ -1,0 +1,135 @@
+<div id="shopify-block-AeFlBUG9iMHFBQ0JhU__15557474716127144420" class="shopify-block shopify-app-block">
+<!-- Kaching Bundles App Embed -->
+
+<script id="kaching-bundles-config" type="application/json">
+  
+
+  {
+    "shopifyDomain": "185501-b1.myshopify.com",
+    "moneyFormat": {{ shop.money_format | json }},
+    "liquidLocale": "en",
+    "marketId": 98143994181,
+    "productId": {{ product.id | json }},
+    "storefrontAccessToken": "56051aeb7ba5dc32b3e95601ab1d5c2e",
+    "accessScopes": ["unauthenticated_read_product_listings","unauthenticated_read_selling_plans"],
+    "customApiHost": null,
+    "keepQuantityInput": false,
+    "ignoreDeselect": false,
+    "ignoreUnitPrice": false,
+    "abTestsRunning": true,
+    "webPixel": true,
+    "b2bCustomer": false,
+    "defaultTranslations": {
+      "system.out_of_stock": "There’s not enough items in our stock, please select smaller bundle.",
+      "system.invalid_variant": "Sorry, this is not currently available.",
+      "system.unavailable_option_value": "Unavailable"
+    },
+    "customSelectors": {
+      "quantity": null,
+      "addToCartButton": null,
+      "variantPicker": null
+    },
+    "featureFlags": {"native_swatches_disabled":false,"remove_variant_change_delay":false,"legacy_saved_percentage":false,"initialize_with_form_variant":false,"disable_variant_option_sync":false,"deselected_subscription_fix":false,"observe_form_selling_plan":false}
+
+  }
+</script>
+
+
+
+<script src="https://cdn.shopify.com/extensions/de5dcc8a-74b1-4586-a290-0d406fb38cb4/kaching-bundles-1170/assets/kaching-bundles.js" crossorigin="anonymous" defer></script>
+<script src="https://cdn.shopify.com/extensions/de5dcc8a-74b1-4586-a290-0d406fb38cb4/kaching-bundles-1170/assets/kaching-bundles-block.js" crossorigin="anonymous" defer></script>
+<link rel="stylesheet" href="https://cdn.shopify.com/extensions/de5dcc8a-74b1-4586-a290-0d406fb38cb4/kaching-bundles-1170/assets/kaching-bundles.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.shopify.com/extensions/de5dcc8a-74b1-4586-a290-0d406fb38cb4/kaching-bundles-1170/assets/kaching-bundles-block.css" media="print" onload="this.media='all'">
+
+<style>
+  .kaching-bundles__block {
+    display: none;
+  }
+
+  .kaching-bundles-sticky-atc {
+    display: none;
+  }
+</style>
+{% if template contains 'product' %}
+<!-- BEGIN app snippet: product -->
+  <script class="kaching-bundles-product" data-product-id="{{ product.id }}" type="application/json">
+    {
+      "id": {{ product.id | json }},
+      "url": {{ product.url | json }},
+      "availableForSale": {{ product.available | json }},
+      "title": {{ product.title | json }},
+      "image": {{ product.featured_image | image_url: height:200 | json }},
+      "collectionIds": [{{ product.collections | map: 'id' | join: ',' }}],
+      "options": [
+        {% for option in product.options_with_values %}
+          {
+            "defaultName": {{ option.name | json }},
+            "name": {{ option.name | json }},
+            "position": {{ option.position | json }},
+            "optionValues": [
+              {% for value in option.values %}
+                {
+                  "id": {{ value.id | json }},
+                  "defaultName": {{ value.name | json }},
+                  "name": {{ value.name | json }},
+                  "swatch": {
+                    "color": {{ value.swatch.color | json }},
+                    "image": {{ value.swatch.image | json }}
+                  }
+                }{% unless forloop.last %},{% endunless %}
+              {% endfor %}
+            ]
+          }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ],
+      "selectedVariantId": {{ product.selected_or_first_available_variant.id | json }},
+      "variants": [
+        {% for variant in product.variants %}
+          {
+            "id": {{ variant.id }},
+            "availableForSale": {{ variant.available }},
+            "price": {{ variant.price | json }},
+            "compareAtPrice": {{ variant.compare_at_price | json }},
+            "options": {{ variant.options | json }},
+            "imageId": {{ variant.featured_image.id | json }},
+            "image": {{ variant.featured_image | image_url: height:200 | json }},
+            "inventoryManagement": {{ variant.inventory_management | json }},
+            "inventoryPolicy": {{ variant.inventory_policy | json }},
+            "inventoryQuantity": {{ variant.inventory_quantity | json }},
+            "unitPriceQuantityValue": {{ variant.unit_price_measurement.quantity_value | json }},
+            "unitPriceQuantityUnit": {{ variant.unit_price_measurement.quantity_unit | json }},
+            "unitPriceReferenceValue": {{ variant.unit_price_measurement.reference_value | json }},
+            "unitPriceReferenceUnit": {{ variant.unit_price_measurement.reference_unit | json }},
+            "sellingPlans": {{ variant.selling_plan_allocations | json }}
+          }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ],
+      "requiresSellingPlan": {{ product.requires_selling_plan | json }},
+      "sellingPlans": {{ product.selling_plan_groups | json }},
+      "metafields": {
+        "text": null,
+        "text2": null,
+        "text3": null,
+        "text4": null
+      },
+      "legacyMetafields": {
+        "kaching_bundles": {
+          "text": null,
+          "text2": null
+        }
+      }
+    }
+  </script>
+
+<!-- END app snippet --><!-- BEGIN app snippet: deal_blocks -->
+  
+    <script class="kaching-bundles-deal-block-settings" data-product-id="{{ product.id }}" type="application/json"></script>
+  
+<!-- END app snippet -->
+{% endif %}
+
+
+<!-- Kaching Bundles App Embed End -->
+
+
+</div>
